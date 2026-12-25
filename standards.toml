@@ -1,0 +1,6 @@
+# Repository settings for the projectious.work standards.
+schema = 1
+
+[repository]
+profiles = ["mcp-server"]
+languages = ["python"]

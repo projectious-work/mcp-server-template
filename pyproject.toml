@@ -1,0 +1,53 @@
+[project]
+name = "starter-mcp"
+version = "0.1.0"
+description = "MCP server that searches a folder of Markdown notes."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+  "mcp>=2.3,<3",       # official MCP SDK: protocol, stdio transport, test client
+  "pydantic>=2.14,<3", # argument and result models at the trust boundary
+]
+
+[project.scripts]
+starter-mcp = "starter_mcp.__main__:main"
+
+[dependency-groups]
+dev = [
+  "mypy>=2.4,<3",   # type checker; brings pathspec (MPL-2.0, SSC-009): unmodified, never shipped
+  "pytest>=9.2,<10", # test runner; anyio, an SDK dependency, runs the async tests
+  "ruff>=0.17,<0.18", # formatter and linter
+]
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+exclude-newer = "7 days" # SSC-031: new versions wait a week
+
+[tool.ruff]
+line-length = 100
+extend-exclude = [".standards"] # vendored company standards
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "D", "ANN", "BLE", "S", "ASYNC", "PL", "RUF"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.pylint]
+max-statements = 60
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "PLR2004"] # tests assert and compare with literal values
+
+[tool.mypy]
+strict = true
+files = ["src", "tests", "scripts", "evals"]
+mypy_path = "src:scripts:evals"
+explicit_package_bases = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts", "evals"]

@@ -1,0 +1,27 @@
+# Tasks of the agent evaluation. `answer` is compared with the agent's whole
+# reply; case, spaces, and a final full stop are ignored.
+
+[[task]]
+id = "find-by-subject"
+prompt = "After how many days does a customer who has not paid an invoice get a reminder? Reply with the number only."
+answer = "35"
+
+[[task]]
+id = "find-id"
+prompt = "Which note is about the first week of new colleagues? Reply with its ID only."
+answer = "onboarding"
+
+[[task]]
+id = "read-past-the-cap"
+prompt = "The note backup-log has an entry about a failed backup. Which disk was full? Reply with the name of the disk only."
+answer = "BRAVO-7"
+
+[[task]]
+id = "count-matches"
+prompt = "How many notes contain the phrase 'accounting team'? Reply with the number only."
+answer = "2"
+
+[[task]]
+id = "nothing-found"
+prompt = "Is there a note that contains the word 'helicopter'? Reply with yes or no only."
+answer = "no"
