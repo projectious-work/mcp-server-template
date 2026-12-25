@@ -8,3 +8,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 ### Added
 
 - First version.
+
+### Fixed
+
+- The evaluation names the missing `claude` command, and `--claude` sets its path.
