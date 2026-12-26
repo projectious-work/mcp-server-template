@@ -36,3 +36,12 @@ def test_runner(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, result: str, co
     monkeypatch.setenv("PATH", str(tmp_path), prepend=":")
     monkeypatch.setattr(sys, "argv", ["run.py"])
     assert run.main() == code
+
+
+def test_missing_command(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Without the agent the runner says what to do instead of failing with a traceback."""
+    monkeypatch.setattr(sys, "argv", ["run.py", "--claude", str(tmp_path / "none")])
+    assert run.main() == run.EXIT_USAGE
+    assert "--claude" in capsys.readouterr().err
